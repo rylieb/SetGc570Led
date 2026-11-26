@@ -50,7 +50,7 @@ Because the GC570 resets its LED brightness on power loss or sleep, this utility
 
 The GC570 exposes LED brightness control through a vendor-specific **UVC Extension Unit (XU)** node on its `KSCATEGORY_VIDEO` Kernel Streaming filter interface (`KSP_NODE` / `KSPROPERTY_TYPE_TOPOLOGY`).
 
-* **[KsStudio (WDK)](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/ksstudio-utility) "KsStudio Utility documentation")** – Used to inspect the capture card's Kernel Streaming filter topology and verify the exact **Node ID** for the UVC Extension Unit (`KSP_NODE`).
+* **[KsStudio (WDK)](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/ksstudio-utility "KsStudio Utility documentation")** – Used to inspect the capture card's Kernel Streaming filter topology and verify the exact **Node ID** for the UVC Extension Unit (`KSP_NODE`).
 * **[API Monitor](http://www.rohitab.com/apimonitor "API Monitor")** – Attached to AVerMedia RECentral4 v4.7.114.1 and filtered for `DeviceIoControl` (`IOCTL_KS_PROPERTY`) calls to capture the UVC Extension Unit property set GUID, property ID, and LED brightness payload constants.
 
 ### Tested Environment
