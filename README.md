@@ -61,7 +61,7 @@ The GC570 exposes LED brightness control through a vendor-specific **UVC Extensi
 
 ## Acknowledgments
 
-* Win32 Kernel Streaming P/Invoke definitions, C# boilerplate, and `csc.exe` build commands were written with assistance from Google AI Mode.
+* Win32 Kernel Streaming P/Invoke definitions, C# boilerplate, `csc.exe` build commands, and README.md were written with assistance from Google AI Mode.
 * Protocol reverse engineering, constant discovery, and hardware testing on the AVerMedia GC570 were performed by the author, following suggestions from Google AI Mode.
 
 ## License
