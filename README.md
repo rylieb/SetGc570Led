@@ -1,2 +1,69 @@
 # SetGc570Led
 C# program to control the LED of the AverMedia Live Gamer HD 2 (GC570) - possibly extensible to other capture cards too
+
+## Supported LED Levels
+
+* **Off**
+* **25%**
+* **50%**
+* **75%**
+* **100%**
+
+## Building
+
+No Visual Studio or .NET SDK installation is required. You can compile the single `.cs` file directly using the built-in .NET Framework 4.x C# compiler (`csc.exe`) included with Windows 10 and Windows 11.
+
+Run the following command in PowerShell:
+
+```powershell
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:SetGc570Led.exe SetGc570Led.cs
+```
+
+*(Note: `/target:winexe` builds the executable without a console window so it runs silently in the background.)*
+
+## Usage
+
+Running the executable with no arguments sets the LED to **Off** by default:
+
+```powershell
+.\SetGc570Led.exe         # Sets LED to Off (default)
+.\SetGc570Led.exe Off     # Sets LED to Off
+.\SetGc570Led.exe 25%     # Sets LED brightness to 25%
+.\SetGc570Led.exe 50%     # Sets LED brightness to 50%
+.\SetGc570Led.exe 75%     # Sets LED brightness to 75%
+.\SetGc570Led.exe 100%    # Sets LED brightness to 100%
+```
+
+## Automating with Windows Task Scheduler
+
+Because the GC570 resets its LED brightness on power loss or sleep, this utility is designed to be run automatically via **Windows Task Scheduler** (compiled with `/target:winexe` so no console window flashes on screen).
+
+* **Recommended Triggers:**
+  * **At startup** (power-on)
+  * **At log on**
+  * **On an event** — Wake from sleep (`Log: System`, `Source: Power-Troubleshooter`, `Event ID: 1`)
+* **Built-in Retry & Logging Behavior:**
+  * When waking from sleep or booting up, the capture card's USB/PCIe interface may take a moment to initialize. The utility automatically retries for **up to 1 second** until the device responds.
+  * If the LED command succeeds on the first attempt, it exits silently with no extra files created. If it requires **more than 1 attempt** (or fails), it writes a `.log` file alongside the executable for troubleshooting.
+
+## Protocol & Reverse-Engineering Methodology
+
+The GC570 exposes LED brightness control through a vendor-specific **UVC Extension Unit (XU)** node on its `KSCATEGORY_VIDEO` Kernel Streaming filter interface (`KSP_NODE` / `KSPROPERTY_TYPE_TOPOLOGY`).
+
+* **[KSStudio (WDK)](https://microsoft.com "KSStudio Utility documentation")** – Used to inspect the capture card's Kernel Streaming filter topology and verify the exact **Node ID** for the UVC Extension Unit (`KSP_NODE`).
+* **[API Monitor](http://rohitab.com "API Monitor")** – Attached to AVerMedia RECentral4 v4.7.114.1 and filtered for `DeviceIoControl` (`IOCTL_KS_PROPERTY`) calls to capture the UVC Extension Unit property set GUID, property ID, and LED brightness payload constants.
+
+### Tested Environment
+
+* **Hardware:** AVerMedia Live Gamer HD 2 (GC570)
+* **Firmware Version:** `v1.1.5.0 (latest)`
+* **OS:** Windows 11 Pro Version 26H2 OS build 26300.10075
+
+## Acknowledgments
+
+* Win32 Kernel Streaming P/Invoke definitions, C# boilerplate, and `csc.exe` build commands were written with assistance from Google AI Mode.
+* Protocol reverse engineering, constant discovery, and hardware testing on the AVerMedia GC570 were performed by the author, following suggestions from Google AI Mode.
+
+## License
+
+This project is licensed under the MIT License—see the [LICENSE](LICENSE) file for details.
