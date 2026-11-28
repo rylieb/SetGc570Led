@@ -1,8 +1,15 @@
-# SetGc570Led
-C# program to control the LED of the AverMedia Live Gamer HD 2 (GC570) - possibly extensible to other capture cards too
+# UvcXuControl
+C# program to communicate with UVC XU devices. Currently supports the AverMedia Live Gamer HD 2 (GC570), but is extensible to other devices too.
 
-## Supported LED Levels
+## Supported Devices
+* **GC570**
 
+### Supported Commands - GC570
+* **Query**
+* **GetLed**
+* **SetLed**
+
+#### Supported Values - GC570 SetLed
 * **Off**
 * **25%**
 * **50%**
@@ -16,7 +23,7 @@ No Visual Studio or .NET SDK installation is required. You can compile the singl
 Run the following command in PowerShell:
 
 ```powershell
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:SetGc570Led.exe SetGc570Led.cs
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:UvcXuCtl.exe UvcXuCtl.cs
 ```
 
 *(Note: `/target:winexe` builds the executable without a console window so it runs silently in the background.)*
@@ -26,12 +33,11 @@ Run the following command in PowerShell:
 Running the executable with no arguments sets the LED to **Off** by default:
 
 ```powershell
-.\SetGc570Led.exe         # Sets LED to Off (default)
-.\SetGc570Led.exe Off     # Sets LED to Off
-.\SetGc570Led.exe 25%     # Sets LED brightness to 25%
-.\SetGc570Led.exe 50%     # Sets LED brightness to 50%
-.\SetGc570Led.exe 75%     # Sets LED brightness to 75%
-.\SetGc570Led.exe 100%    # Sets LED brightness to 100%
+Usage: .\UvcXuCtl.exe Device Command [Value]  # Sets LED to Off (default)
+Examples:
+       .\UvcXuCtl.exe GC570 Query             # Queries a particular unknown value from the GC570
+       .\UvcXuCtl.exe GC570 GetLed            # Gets the current LED configuration value
+       .\UvcXuCtl.exe GC570 SetLed 50%        # Sets the LED brightness to 50%
 ```
 
 ## Automating with Windows Task Scheduler
@@ -40,11 +46,10 @@ Because the GC570 resets its LED brightness on power loss or sleep, this utility
 
 * **Recommended Triggers:**
   * **At startup** (power-on)
-  * **At log on**
   * **On an event** — Wake from sleep (`Log: System`, `Source: Power-Troubleshooter`, `Event ID: 1`)
 * **Built-in Retry & Logging Behavior:**
   * When waking from sleep or booting up, the capture card's USB/PCIe interface may take a moment to initialize. The utility automatically retries for **up to 1 second** until the device responds.
-  * If the LED command succeeds on the first attempt, it exits silently with no extra files created. If it requires **more than 1 attempt** (or fails), it writes a `.log` file alongside the executable for troubleshooting.
+  * The program writes a `.log` file alongside the executable for troubleshooting.
 
 ## Protocol & Reverse-Engineering Methodology
 
@@ -61,8 +66,12 @@ The GC570 exposes LED brightness control through a vendor-specific **UVC Extensi
 
 ## Acknowledgments
 
-* Win32 Kernel Streaming P/Invoke definitions, C# boilerplate, `csc.exe` build commands, and README.md were written with assistance from Google AI Mode.
-* Protocol reverse engineering, constant discovery, and hardware testing on the AVerMedia GC570 were performed by the author, following suggestions from Google AI Mode.
+* Win32 Kernel Streaming P/Invoke definitions, C# boilerplate, `csc.exe` build commands, and README.md were written with assistance from [Google AI Mode](google.com/ai "Google AI Mode").
+* Protocol reverse engineering, constant discovery, and hardware testing on the AVerMedia GC570 were performed by the author, following suggestions from [Google AI Mode](google.com/ai "Google AI Mode").
+
+## Prospective Contributors
+
+All device-specific code is in the `DeviceProfiles` class. Please create a new `DeviceProfile` subclass using the information you learned from following the Reverse-Engineering Methodology (can use Gc570 as an example/template); then update the `DeviceProfiles.GetProfile()` method to include a case for your device.
 
 ## License
 
