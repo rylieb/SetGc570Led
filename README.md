@@ -35,12 +35,12 @@ Running the executable with no arguments sets the LED to **Off** by default:
 ```powershell
 Usage: .\UvcXuCtl.exe Device Command [Value]  # Sets LED to Off (default)
 Examples:
-       .\UvcXuCtl.exe GC570 Query             # Queries a particular unknown value from the GC570
+       .\UvcXuCtl.exe GC570 Query             # Queries a particular value (meaning unknown) from the GC570
        .\UvcXuCtl.exe GC570 GetLed            # Gets the current LED configuration value
        .\UvcXuCtl.exe GC570 SetLed 50%        # Sets the LED brightness to 50%
 ```
 
-You may need to disable Smart App Control in the Windows Security app if it prevents you from running the executable. On the latest versions of Windows 11, you should be able to re-enable it later if you wish, but on older builds, it will be stuck "Off" until you update to a newer version of Windows 11.
+You may need to disable Smart App Control in the Windows Security app if it prevents you from running the executable. On the latest versions of Windows 11, you should be able to re-enable it later if you wish, but on older builds, it will be stuck "Off" until you update.
 
 ## Automating with Windows Task Scheduler
 
