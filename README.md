@@ -30,10 +30,8 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:UvcX
 
 ## Usage
 
-Running the executable with no arguments sets the LED to **Off** by default:
-
 ```powershell
-Usage: .\UvcXuCtl.exe Device Command [Value]  # Sets LED to Off (default)
+Usage: .\UvcXuCtl.exe Device Command [Value] 
 Examples:
        .\UvcXuCtl.exe GC570 Query             # Queries a particular value (meaning unknown) from the GC570
        .\UvcXuCtl.exe GC570 GetLed            # Gets the current LED configuration value
