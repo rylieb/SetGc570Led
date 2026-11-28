@@ -40,7 +40,7 @@ Examples:
        .\UvcXuCtl.exe GC570 SetLed 50%        # Sets the LED brightness to 50%
 ```
 
-You may need to disable Smart App Control in the Windows Security app if it prevents you from running the executable. On the latest versions of Windows 11, you should be able to re-enable it later if you wish, but on older builds, it will be stuck "Disabled" until you update to a newer version of Windows 11.
+You may need to disable Smart App Control in the Windows Security app if it prevents you from running the executable. On the latest versions of Windows 11, you should be able to re-enable it later if you wish, but on older builds, it will be stuck "Off" until you update to a newer version of Windows 11.
 
 ## Automating with Windows Task Scheduler
 
