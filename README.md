@@ -71,7 +71,7 @@ The GC570 exposes LED brightness control through a vendor-specific **UVC Extensi
 
 ## Prospective Contributors
 
-All device-specific code is in the `DeviceProfiles` class. Please create a new `DeviceProfile` subclass using the information you learned from following the Reverse-Engineering Methodology (can use Gc570 as an example/template); then update the `DeviceProfiles.GetProfile()` method to include a case for your device.
+All device-specific code is in the `DeviceProfiles` class. Please create a new method returning a `DeviceProfile` using the information you learned from following the Reverse-Engineering Methodology (can use Gc570 as an example/template); then update the `DeviceProfiles.GetProfile()` method to include a case for your device.
 
 ## License
 
