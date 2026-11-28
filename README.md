@@ -23,7 +23,7 @@ No Visual Studio or .NET SDK installation is required. You can compile the singl
 Run the following command in PowerShell:
 
 ```powershell
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:UvcXuCtl.exe UvcXuCtl.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:UvcXuCtl.exe UvcXuCtl.cs
 ```
 
 *(Note: `/target:winexe` builds the executable without a console window so it runs silently in the background.)*
@@ -39,6 +39,8 @@ Examples:
        .\UvcXuCtl.exe GC570 GetLed            # Gets the current LED configuration value
        .\UvcXuCtl.exe GC570 SetLed 50%        # Sets the LED brightness to 50%
 ```
+
+You may need to disable Smart App Control in the Windows Security app if it prevents you from running the executable. On the latest versions of Windows 11, you should be able to re-enable it later if you wish, but on older builds, it will be stuck "Disabled" until you update to a newer version of Windows 11.
 
 ## Automating with Windows Task Scheduler
 
