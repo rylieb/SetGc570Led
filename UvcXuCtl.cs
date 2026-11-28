@@ -1,6 +1,5 @@
 using Microsoft.Win32.SafeHandles;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
@@ -10,7 +9,7 @@ using System.Threading;
 // 1. Entry Point / Logging
 // ==========================================
 public static class Program {
-    const uint MaxAttempts = 64; // 64 attempts corresponds to 1 second at the default Windows system timer interrupt resolution.
+    const uint MaxAttempts = 64; // 64 attempts corresponds to 1 second at the default Windows system timer interrupt resolution
 
     public static int Main(string[] args) {
 		DeviceProfile deviceProfile;
