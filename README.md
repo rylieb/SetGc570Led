@@ -1,4 +1,4 @@
-# UvcXuControl
+# UvcXuCtl
 C# program to communicate with UVC XU devices. Currently supports the AverMedia Live Gamer HD 2 (GC570), but is extensible to other devices too.
 
 ## Supported Devices
